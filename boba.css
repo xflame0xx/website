@@ -1,0 +1,148 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #ffffff; /* чисто белый фон */
+    padding: 20px;
+    color: #333;
+}
+
+header {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.2em;
+    color: #2c3e50;
+}
+
+.catalog {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.product-card {
+    background: #ffffff; /* белый фон карточки */
+    border-radius: 12px;
+    padding: 20px;
+    width: 260px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08); /* мягкая тень */
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+
+/* Квадратное окно для иконки */
+.icon-box {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 16px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #f9f9f9;
+}
+
+.icon-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* сохраняет пропорции и заполняет квадрат */
+    display: block;
+}
+
+.product-card h2 {
+    font-size: 1.3em;
+    margin: 12px 0 8px;
+    color: #2c3e50;
+}
+
+.price {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #e74c3c;
+    margin: 8px 0;
+}
+
+.origin {
+    font-size: 0.9em;
+    color: #555;
+    margin: 6px 0;
+}
+
+.badges {
+    margin-top: 12px;
+    min-height: 28px;
+}
+
+.badge {
+    display: inline-block;
+    background: #f0f0f0;
+    padding: 4px 10px;
+    border-radius: 14px;
+    font-size: 0.85em;
+    margin: 2px;
+    color: #444;
+}
+
+.badge-eco      { background: #d4edda; color: #155724; }
+.badge-local    { background: #cce7ff; color: #004085; }
+.badge-organic  { background: #e8f5e9; color: #28a745; }
+.badge-fresh    { background: #fff3cd; color: #856404; }
+.badge-best     { background: #ffeaa7; color: #8B4513; }
+
+/* Страница продукта */
+button {
+    margin-bottom: 15px;
+    padding: 8px 16px;
+    background: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1em;
+}
+
+button:hover {
+    background: #45a049;
+}
+
+.product-detail {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.product-detail .icon-box {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 20px;
+}
+
+.product-meta {
+    background: #fafafa;
+    padding: 18px;
+    border-radius: 10px;
+    margin: 24px 0;
+    text-align: left;
+}
+
+.product-meta p {
+    margin: 10px 0;
+    font-size: 1em;
+    color: #2c3e50;
+}

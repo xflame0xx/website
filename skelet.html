@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Каталог продуктов</title>
+    <link rel="stylesheet" href="boba.css" />
+</head>
+<body>
+<header>
+    <h1>🛒 Каталог продуктов</h1>
+</header>
+
+<main class="catalog">
+    <div class="product-card" data-id="1">
+        <div class="icon-box">
+            <img src="main/assets/yabloko.png" alt="Яблоко">
+        </div>
+        <h2>Яблоко</h2>
+        <p class="price">₽80 / кг</p>
+        <p class="origin">📍 Ставропольский край</p>
+        <div class="badges">
+            <span class="badge badge-eco">🌿 Эко</span>
+            <span class="badge badge-local">Местный</span>
+        </div>
+    </div>
+
+    <div class="product-card" data-id="2">
+        <div class="icon-box">
+            <img src="main/assets/moloko.png" alt="Молоко">
+        </div>
+        <h2>Молоко</h2>
+        <p class="price">₽70 / л</p>
+        <p class="origin">📍 Ферма "Зелёный луг"</p>
+        <div class="badges">
+            <span class="badge badge-organic">🌱 Органическое</span>
+        </div>
+    </div>
+
+    <div class="product-card" data-id="3">
+        <div class="icon-box">
+            <img src="main/assets/hleb.png" alt="Хлеб">
+        </div>
+        <h2>Хлеб ржаной</h2>
+        <p class="price">₽60 / шт</p>
+        <p class="origin">📍 Пекарня "Домашний"</p>
+        <div class="badges">
+            <span class="badge badge-fresh">🕒 Свежий</span>
+            <span class="badge badge-best">⭐ Хит продаж</span>
+        </div>
+    </div>
+
+    <!-- Добавим ещё один товар для наглядности -->
+    <div class="product-card" data-id="4">
+        <div class="icon-box">
+            <img src="https://via.placeholder.com/150/5f9ea0?text=Картофель" alt="Картофель">
+        </div>
+        <h2>Картофель</h2>
+        <p class="price">₽40 / кг</p>
+        <p class="origin">📍 Воронежская область</p>
+        <div class="badges">
+            <span class="badge badge-local">Местный</span>
+            <span class="badge badge-fresh">🕒 Свежий</span>
+        </div>
+    </div>
+</main>
+
+<script>
+    document.querySelectorAll('.product-card').forEach(card => {
+        card.addEventListener('click', () => {
+            const id = card.dataset.id;
+            window.location.href = `product.html?id=${id}`;
+        });
+    });
+</script>
+</body>
+</html>

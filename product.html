@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Страница продукта</title>
+    <link rel="stylesheet" href="boba.css" />
+</head>
+<body>
+<header>
+    <button onclick="history.back()">← Назад</button>
+    <h1 id="product-title">Загрузка...</h1>
+</header>
+
+<main class="product-detail">
+    <img id="product-image" src="" alt="Изображение продукта">
+    <p id="product-price" class="price"></p>
+    <div id="product-badges" class="badges"></div>
+
+    <div class="product-meta">
+        <p><strong>Место выращивания:</strong> <span id="product-origin"></span></p>
+        <p><strong>Сорт:</strong> <span id="product-variety"></span></p>
+        <p><strong>Дата поступления:</strong> <span id="product-date"></span></p>
+    </div>
+
+    <p id="product-desc"></p>
+</main>
+
+<script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const productId = urlParams.get('id');
+
+    const products = {
+        1: {
+            title: "Яблоко",
+            image: "main/assets/yabloko.png",
+            price: "₽80 / кг",
+            origin: "Ставропольский край",
+            variety: "Гренни Смит",
+            date: "22 ноября 2025",
+            badges: ["🌿 Эко", "📍 Местный"],
+            desc: "Свежие яблоки урожая 2025 года, выращены без пестицидов."
+        },
+        2: {
+            title: "Молоко",
+            image: "main/assets/moloko.png",
+            price: "₽70 / л",
+            origin: "Ферма \"Зелёный луг\", Краснодарский край",
+            variety: "От коров породы Холштейн",
+            date: "23 ноября 2025",
+            badges: ["🌱 Органическое"],
+            desc: "Натуральное коровье молоко от местного фермера."
+        },
+        3: {
+            title: "Хлеб ржаной",
+            image: "main/assets/hleb.png",
+            price: "₽60 / шт",
+            origin: "Пекарня \"Домашний\", г. Ростов-на-Дону",
+            variety: "Классический ржаной на закваске",
+            date: "24 ноября 2025",
+            badges: ["🕒 Свежий", "⭐ Хит продаж"],
+            desc: "Печётся ежедневно утром, без консервантов."
+        }
+    };
+
+    const product = products[productId];
+    if (product) {
+        document.getElementById('product-title').textContent = product.title;
+        document.getElementById('product-image').src = product.image;
+        document.getElementById('product-price').textContent = product.price;
+        document.getElementById('product-origin').textContent = product.origin;
+        document.getElementById('product-variety').textContent = product.variety;
+        document.getElementById('product-date').textContent = product.date;
+        document.getElementById('product-desc').textContent = product.desc;
+
+        const badgesEl = document.getElementById('product-badges');
+        badgesEl.innerHTML = '';
+        product.badges.forEach(badgeText => {
+            const badge = document.createElement('span');
+            badge.className = 'badge';
+            badge.textContent = badgeText;
+            badgesEl.appendChild(badge);
+        });
+    } else {
+        document.getElementById('product-title').textContent = "Продукт не найден";
+    }
+</script>
+</body>
+</html>
